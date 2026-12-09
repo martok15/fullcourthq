@@ -23,16 +23,16 @@ export function RevealObserver() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
+          if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue;
           (entry.target as HTMLElement).dataset.reveal = "shown";
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
+      { rootMargin: "160px 0px -4% 0px", threshold: 0.01 },
     );
 
     for (const element of elements) {
-      if (element.getBoundingClientRect().top < window.innerHeight * 0.9) {
+      if (element.getBoundingClientRect().top < window.innerHeight * 0.96) {
         element.dataset.reveal = "shown";
       } else {
         element.dataset.reveal = "pending";

@@ -9,23 +9,23 @@ import { siteUrl } from "@/lib/site";
 const familyPoints = [
   {
     icon: Ban,
-    title: "No ads",
-    body: "The FullCourtHQ apps don’t show third-party ads, and we don’t sell family data.",
+    title: "No ads. Ever.",
+    body: "FullCourtHQ apps don’t show third-party ads, and we never sell family data.",
   },
   {
     icon: Link2,
     title: "Share the weekend",
-    body: "Send grandparents one link with every game, court, and address. No app or account needed to open it.",
+    body: "Send grandparents one link with every game, court, and gym address. No app or login required.",
   },
   {
     icon: CalendarDays,
-    title: "One schedule for the household",
-    body: "Games, practices, and training in one calendar that syncs to the phone’s calendar.",
+    title: "One household schedule",
+    body: "Practices, weekend games, and clinics in one calendar that syncs straight to their phone.",
   },
   {
     icon: House,
     title: "What needs you, up top",
-    body: "Payments, next games, and team messages are waiting on the home screen.",
+    body: "Next game details, team messages, and payment setup sit right on the home screen.",
   },
 ];
 
@@ -34,15 +34,15 @@ export function FamiliesSection() {
     <section className="families" id="families" aria-labelledby="families-heading">
       <div className="site-shell">
         <header className="families__header">
-          <p className="kicker kicker--gold" data-reveal>
+          <p className="kicker" data-reveal>
             For families
           </p>
           <h2 id="families-heading" data-reveal>
             The team app parents actually like.
           </h2>
           <p data-reveal>
-            No ads, no clutter. Just the schedule, what needs doing next, and an easy way to bring the whole family to
-            game day.
+            No ads, no clutter, and no third-party upsells. Just the schedule, what needs doing next, and an easy way to
+            bring the whole family to game day.
           </p>
         </header>
 
@@ -51,8 +51,8 @@ export function FamiliesSection() {
             {familyPoints.map((point, index) => {
               const Icon = point.icon;
               return (
-                <li key={point.title} data-reveal style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}>
-                  <span className="icon-chip icon-chip--dark">
+                <li key={point.title} data-reveal style={{ "--reveal-delay": `${index * 60}ms` } as CSSProperties}>
+                  <span className="icon-chip--dark">
                     <Icon aria-hidden="true" size={18} />
                   </span>
                   <div>
@@ -65,9 +65,9 @@ export function FamiliesSection() {
           </ul>
 
           <figure className="families__video" id="share-the-weekend" data-reveal>
-            <ShareWeekendVideo sizes="(max-width: 980px) 92vw, 840px" teaser />
+            <ShareWeekendVideo sizes="(max-width: 1120px) 92vw, 720px" teaser />
             <figcaption>
-              <span className="hero__announce-tag">New</span>
+              <span className="families__new-pill">New</span>
               Share the weekend · 49-second tour
             </figcaption>
           </figure>
@@ -79,7 +79,7 @@ export function FamiliesSection() {
           </p>
           <div className="families__share-actions">
             <CopyLinkButton url={`${siteUrl}/share-the-weekend`} label="Link to the Share the weekend page for families" />
-            <Link className="text-link text-link--light" href="/share-the-weekend">
+            <Link className="text-link" href="/share-the-weekend">
               Open the family page <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>

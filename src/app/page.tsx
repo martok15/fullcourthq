@@ -4,7 +4,7 @@ import { FamiliesSection } from "@/components/marketing/families-section";
 import { Footer } from "@/components/marketing/footer";
 import { Header } from "@/components/marketing/header";
 import { Hero } from "@/components/marketing/hero";
-import { CourtsSection, PaymentsSection } from "@/components/marketing/outcome-sections";
+import { ClubOutcomesSection } from "@/components/marketing/outcome-sections";
 import { ProductTour } from "@/components/marketing/product-tour";
 import { RevealObserver } from "@/components/marketing/reveal-observer";
 import { FAQSection, TrustSection } from "@/components/marketing/trust-faq-sections";
@@ -30,7 +30,7 @@ const jsonLd = {
       operatingSystem: "Web",
       url: siteUrl,
       description:
-        "Court booking, programs, teams, recurring billing, and an ad-free family app for sports facilities and clubs.",
+        "Dues, rosters, practices, team messaging, clinics, waivers, and an ad-free family app for youth sports clubs, teams, and facilities.",
       publisher: { "@id": `${siteUrl}/#organization` },
     },
   ],
@@ -38,7 +38,7 @@ const jsonLd = {
 
 export default function Home() {
   return (
-    <>
+    <div className="arena-home">
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
@@ -50,8 +50,7 @@ export default function Home() {
         />
         <Hero />
         <CapabilityMarquee />
-        <PaymentsSection />
-        <CourtsSection />
+        <ClubOutcomesSection />
         <FamiliesSection />
         <ProductTour />
         <TrustSection />
@@ -60,6 +59,6 @@ export default function Home() {
       </main>
       <Footer />
       <RevealObserver />
-    </>
+    </div>
   );
 }

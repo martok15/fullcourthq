@@ -26,16 +26,110 @@ type ProductArea = {
 
 const productAreas: ProductArea[] = [
   {
-    id: "facility",
-    label: "Facility",
-    eyebrow: "Facility operations",
-    title: "Keep the operating day visible.",
+    id: "club",
+    label: "Club & Teams",
+    eyebrow: "Club and team operations",
+    title: "Keep coaches, teams, and parents in sync.",
     description:
-      "Coordinate facilities, court availability, booking requests, and recurring schedules from one shared operating view.",
+      "Bring practices, weekend tournament schedules, rosters, RSVPs, messages, and score entry into role-aware portals branded for your club.",
     outcomes: [
-      "Manage courts, hours, rates, and blocked time",
-      "Review booking requests with the schedule in view",
-      "Give staff one source of truth for the day ahead",
+      "Give coaches quick access to rosters, attendance, and score entry",
+      "Collect family availability for every practice and weekend game",
+      "Keep ad-free team communication connected to each household",
+    ],
+    screens: [
+      {
+        src: "/product/rdc-coach-results.png",
+        alt: "White-labeled coach portal showing an upcoming game, roster access, score entry, and availability responses",
+        kind: "mobile",
+      },
+      {
+        src: "/product/rdc-parent-messages.png",
+        alt: "White-labeled parent portal showing a team message thread and unread filtering",
+        kind: "mobile",
+      },
+    ],
+  },
+  {
+    id: "billing",
+    label: "Billing",
+    eyebrow: "Dues and Stripe billing",
+    title: "Make payment status unmistakable.",
+    description:
+      "Bring team dues, memberships, clinic fees, and household billing history into one clear Stripe flow for families and club staff.",
+    outcomes: [
+      "Surface payment setup at the top when a household needs to act",
+      "Show balances and monthly recurring totals in plain language",
+      "Keep dues, rosters, and registrations in the same record",
+    ],
+    screens: [
+      {
+        src: "/product/rdc-parent-billing.png",
+        alt: "White-labeled parent billing portal showing payment status, recurring total, and household billing summary",
+        kind: "mobile",
+      },
+    ],
+  },
+  {
+    id: "families",
+    label: "Families",
+    eyebrow: "Family experience",
+    title: "Give every household a calm home base.",
+    description:
+      "Families see what needs attention, check every kid’s schedule in one feed, sync to their phone calendar, and share the weekend with grandparents.",
+    outcomes: [
+      "Put the next important action and upcoming game right at the top",
+      "Combine multiple players, teams, and clinics into one synced calendar",
+      "Zero third-party ads or pop-ups competing for parents’ attention",
+    ],
+    link: {
+      href: "#families",
+      label: "See Share the weekend for families",
+    },
+    screens: [
+      {
+        src: "/product/rdc-parent-dashboard.png",
+        alt: "White-labeled parent portal home showing payment setup and the household's next game",
+        kind: "mobile",
+      },
+      {
+        src: "/product/rdc-parent-calendar.png",
+        alt: "White-labeled family schedule showing team events, training, filters, and calendar sync",
+        kind: "mobile",
+      },
+    ],
+  },
+  {
+    id: "programs",
+    label: "Programs",
+    eyebrow: "Clinics and training",
+    title: "Make clinic registration effortless.",
+    description:
+      "Publish tryouts, camps, and skills clinics with eligibility rules, capacity limits, member pricing, and attached waivers.",
+    outcomes: [
+      "Show player fit, open spots, and member pricing up front",
+      "Reuse saved household details so parents check out in seconds",
+      "Drop registered sessions straight onto the family’s schedule",
+    ],
+    screens: [
+      {
+        src: "/product/rdc-training-detail.png",
+        alt: "White-labeled mobile training page showing a clinic, player eligibility, session availability, and member pricing",
+        kind: "mobile",
+      },
+    ],
+  },
+  {
+    id: "facility",
+    label: "Facility & Courts",
+    eyebrow: "Optional facility operations",
+    title: "Ready when you manage courts too.",
+    description:
+      "If your club operates its own gym—or grows into one later—FullCourtHQ adds court calendars, online rental checkout, and utilization tracking on the same schedule.",
+    outcomes: [
+      "Publish open court hours with online Stripe rental checkout",
+      "Manage rates, blocked time, and staff schedules from one view",
+      "Track weekly court utilization alongside club practices and clinics",
     ],
     screens: [
       {
@@ -50,106 +144,10 @@ const productAreas: ProductArea[] = [
       },
     ],
   },
-  {
-    id: "programs",
-    label: "Programs",
-    eyebrow: "Programs and training",
-    title: "Make registration feel like a natural next step.",
-    description:
-      "Publish clinics and training, set eligibility and member pricing, and let families choose the right player and session from their portal.",
-    outcomes: [
-      "Show player fit, availability, and pricing up front",
-      "Use saved household details to streamline registration",
-      "Keep training participation connected to family schedules",
-    ],
-    screens: [
-      {
-        src: "/product/rdc-training-detail.png",
-        alt: "Tenant-branded mobile training page showing a clinic, player eligibility, session availability, and member pricing",
-        kind: "mobile",
-      },
-    ],
-  },
-  {
-    id: "club",
-    label: "Club",
-    eyebrow: "Club and team operations",
-    title: "Keep coaches, teams, and families in sync.",
-    description:
-      "Bring team events, rosters, availability, messages, and game results into role-aware portals built for the people using them.",
-    outcomes: [
-      "Give coaches quick access to rosters and score entry",
-      "Collect family availability around each team event",
-      "Keep team communication connected to the household",
-    ],
-    screens: [
-      {
-        src: "/product/rdc-coach-results.png",
-        alt: "Tenant-branded coach portal showing an upcoming game, roster access, score entry, and availability responses",
-        kind: "mobile",
-      },
-      {
-        src: "/product/rdc-parent-messages.png",
-        alt: "Tenant-branded parent portal showing a team message thread and unread filtering",
-        kind: "mobile",
-      },
-    ],
-  },
-  {
-    id: "billing",
-    label: "Billing",
-    eyebrow: "Billing and access",
-    title: "Make payment status easy to understand.",
-    description:
-      "Bring club fees, memberships, program charges, and household billing history into a clear flow for families and staff.",
-    outcomes: [
-      "Surface payment setup when a household needs to act",
-      "Show balances and recurring totals in plain language",
-      "Keep programs and billing in the same family experience",
-    ],
-    screens: [
-      {
-        src: "/product/rdc-parent-billing.png",
-        alt: "Tenant-branded parent billing portal showing payment status, recurring total, and household billing summary",
-        kind: "mobile",
-      },
-    ],
-  },
-  {
-    id: "families",
-    label: "Families",
-    eyebrow: "Family experience",
-    title: "Give every household a useful home base.",
-    description:
-      "Families can see what needs attention, review schedules, reach training, follow team messages, and manage billing from one mobile portal.",
-    outcomes: [
-      "Put the next important action at the top",
-      "Bring team events and training into one schedule",
-      "Keep essential household tools within easy reach",
-    ],
-    link: {
-      href: "#families",
-      label: "See what’s new for families",
-    },
-    screens: [
-      {
-        src: "/product/rdc-parent-dashboard.png",
-        alt: "Tenant-branded parent portal home showing a payment setup action and the household's next game",
-        kind: "mobile",
-      },
-      {
-        src: "/product/rdc-parent-calendar.png",
-        alt: "Tenant-branded family schedule showing team events, training, filters, and calendar sync",
-        kind: "mobile",
-      },
-    ],
-  },
 ];
 
 export function ProductTour() {
   const [activeIndex, setActiveIndex] = useState(0);
-  // Tabs advance on their own until someone picks one. The progress bar's CSS animation is the
-  // timer, so reduced-motion viewers (no animation) never see it advance.
   const [autoAdvance, setAutoAdvance] = useState(true);
   const [inView, setInView] = useState(false);
   const [held, setHeld] = useState(false);
@@ -186,9 +184,7 @@ export function ProductTour() {
       nextIndex = productAreas.length - 1;
     }
 
-    if (nextIndex === null) {
-      return;
-    }
+    if (nextIndex === null) return;
 
     event.preventDefault();
     selectTab(nextIndex, true);
@@ -205,8 +201,8 @@ export function ProductTour() {
             Everything your club runs on, in one place.
           </h2>
           <p data-reveal>
-            Facility, programs, teams, billing, and families share the same schedule and the same records. Every screen
-            here is the real product, shown with a demo club.
+            Teams, dues, clinics, families—and optional court scheduling—all share the same records. Every screen below
+            is the real product, shown with a white-labeled demo club.
           </p>
         </header>
 
@@ -221,37 +217,39 @@ export function ProductTour() {
             if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
           }}
         >
-          <div className="tour__tabs" role="tablist" aria-label="FullCourtHQ product areas">
-            {productAreas.map((area, index) => {
-              const isActive = index === activeIndex;
+          <div className="tour__tabs-wrap">
+            <div className="tour__tabs" role="tablist" aria-label="FullCourtHQ product areas">
+              {productAreas.map((area, index) => {
+                const isActive = index === activeIndex;
 
-              return (
-                <button
-                  className="tour__tab"
-                  id={`tour-tab-${area.id}`}
-                  key={area.id}
-                  onClick={() => selectTab(index)}
-                  onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  ref={(node) => {
-                    tabRefs.current[index] = node;
-                  }}
-                  role="tab"
-                  type="button"
-                  aria-controls={`tour-panel-${area.id}`}
-                  aria-selected={isActive}
-                  tabIndex={isActive ? 0 : -1}
-                >
-                  {area.label}
-                  {isActive && autoAdvance ? (
-                    <span
-                      className="tour__progress"
-                      aria-hidden="true"
-                      onAnimationEnd={() => setActiveIndex((index + 1) % productAreas.length)}
-                    />
-                  ) : null}
-                </button>
-              );
-            })}
+                return (
+                  <button
+                    className="tour__tab"
+                    id={`tour-tab-${area.id}`}
+                    key={area.id}
+                    onClick={() => selectTab(index)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
+                    ref={(node) => {
+                      tabRefs.current[index] = node;
+                    }}
+                    role="tab"
+                    type="button"
+                    aria-controls={`tour-panel-${area.id}`}
+                    aria-selected={isActive}
+                    tabIndex={isActive ? 0 : -1}
+                  >
+                    {area.label}
+                    {isActive && autoAdvance ? (
+                      <span
+                        className="tour__progress"
+                        aria-hidden="true"
+                        onAnimationEnd={() => setActiveIndex((index + 1) % productAreas.length)}
+                      />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div
@@ -279,6 +277,8 @@ export function ProductTour() {
                   <ArrowRight aria-hidden="true" size={16} />
                 </Link>
               ) : null}
+
+              <p className="tour__caption">Real product capture · shown with a club-branded demo workspace</p>
             </div>
 
             <div
@@ -294,8 +294,8 @@ export function ProductTour() {
                     height={screen.kind === "desktop" ? 720 : 1688}
                     sizes={
                       screen.kind === "desktop"
-                        ? "(max-width: 720px) 92vw, (max-width: 1100px) 70vw, 720px"
-                        : "(max-width: 720px) 46vw, 260px"
+                        ? "(max-width: 720px) 92vw, 620px"
+                        : "(max-width: 720px) 44vw, 260px"
                     }
                   />
                 </figure>

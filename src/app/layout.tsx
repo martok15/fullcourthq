@@ -3,9 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const title = "FullCourtHQ | Full courts. Paid on time.";
+const title = "FullCourtHQ | Run your club. Paid on time.";
 const description =
-  "Court booking, programs, teams, and billing for sports facilities and clubs, with an ad-free app families actually like.";
+  "Dues, rosters, schedules, team messaging, clinics, and an ad-free app carrying your club’s brand—with court booking built in when you need it.";
 const previewImage = "/brand/fullcourthq-og-logo.png";
 
 const geist = Geist({
@@ -21,8 +21,8 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  colorScheme: "dark light",
-  themeColor: "#f7f8fb",
+  colorScheme: "dark",
+  themeColor: "#090818",
 };
 
 export const metadata: Metadata = {
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: "FullCourtHQ",
-  category: "Sports operations software",
+  category: "Sports club management software",
   keywords: [
-    "sports facility software",
+    "youth sports club software",
     "club management software",
-    "court scheduling",
+    "team dues billing",
     "sports program registration",
-    "team billing",
-    "parent coach portal",
+    "ad-free parent coach app",
+    "court scheduling",
   ],
   alternates: {
     canonical: "/",

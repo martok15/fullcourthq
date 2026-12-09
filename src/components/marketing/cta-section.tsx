@@ -2,26 +2,25 @@ import { Check } from "lucide-react";
 import { DemoRequestForm } from "@/components/marketing/demo-request-form";
 
 const expectations = [
-  "Built around your courts, programs, and teams, not a canned demo",
-  "A clear price for your operation",
-  "A realistic rollout plan for your season",
+  "Built around your teams, dues, and season—not a canned slide deck",
+  "Clear pricing for your club, without per-seat surprises",
+  "A smooth rollout plan before your next registration opens",
 ];
 
 export function CTASection() {
   return (
     <section className="cta" id="demo" aria-labelledby="demo-heading">
-      <div className="cta__glow" aria-hidden="true" />
       <div className="site-shell cta__grid">
         <div className="cta__copy">
-          <p className="kicker kicker--gold" data-reveal>
+          <p className="kicker" data-reveal>
             Book a walkthrough
           </p>
           <h2 id="demo-heading" data-reveal>
-            See it running on your schedule.
+            See it running for your club.
           </h2>
           <p data-reveal>
-            Tell us how your facility or club runs today. We’ll show you how FullCourtHQ fills your courts, collects
-            your dues, and keeps your families in the loop.
+            Tell us how your teams and billing run today. We’ll show you how FullCourtHQ collects dues on time, keeps
+            coaches and parents in sync, and gives families an ad-free app carrying your brand.
           </p>
           <ul data-reveal>
             {expectations.map((item) => (
