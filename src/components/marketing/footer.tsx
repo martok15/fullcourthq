@@ -7,8 +7,8 @@ const footerGroups = [
   {
     title: "Platform",
     links: [
-      ["Payments", "/#payments"],
-      ["Court booking", "/#courts"],
+      ["Dues & billing", "/#billing"],
+      ["Teams & coaches", "/#teams"],
       ["For families", "/#families"],
       ["Product tour", "/#product-tour"],
       ["Share the weekend", "/share-the-weekend"],
@@ -35,7 +35,7 @@ export function Footer() {
           <Link href="/" className="footer-logo" aria-label="FullCourtHQ home">
             <BrandLockup />
           </Link>
-          <p>Full courts. Paid on time. Happy families.</p>
+          <p>Run your club. Paid on time. Happy families.</p>
           <a className="footer-email" href={`mailto:${contactEmail}`}>
             {contactEmail}
             <ArrowUpRight aria-hidden="true" size={16} />
@@ -62,7 +62,7 @@ export function Footer() {
       </div>
       <div className="site-shell footer-bottom">
         <p>© 2026 FullCourtHQ. All rights reserved.</p>
-        <p>Built for the people who keep sports organizations moving.</p>
+        <p>Built for the clubs, coaches, and directors who keep youth sports moving.</p>
       </div>
     </footer>
   );

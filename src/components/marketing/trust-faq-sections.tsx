@@ -8,60 +8,60 @@ const trustItems = [
   {
     icon: LockKeyhole,
     title: "Role-aware access",
-    body: "Staff, coaches, trainers, and parents each see only the work that belongs to them.",
+    body: "Directors, coaches, trainers, and parents each see only the teams and work that belong to them.",
   },
   {
     icon: CreditCard,
     title: "Payments on Stripe",
-    body: "Card and bank details are handled by Stripe’s payment infrastructure, not stored by us.",
+    body: "Card and bank details are handled by Stripe’s payment infrastructure, never stored by us.",
   },
   {
     icon: ShieldCheck,
     title: "Waivers with a record",
-    body: "Required waivers attach to registration and access, with signed acceptance kept for staff.",
+    body: "Required waivers attach to registration and team access, with signed acceptance kept for staff.",
   },
   {
     icon: BadgeCheck,
-    title: "Your organization, separated",
-    body: "Your branding, configuration, and data stay separate from every other organization.",
+    title: "Your club, separated",
+    body: "Your logo, colors, configuration, and family data stay completely separate from other clubs.",
   },
 ];
 
 const faqs = [
   {
+    question: "Do we need to own or manage our own courts to use FullCourtHQ?",
+    answer:
+      "Not at all. Many clubs using FullCourtHQ rent school gyms, share community centers, or play primarily at weekend tournament venues. You get full team management, recurring Stripe dues, clinic registration, waivers, and the club-branded parent and coach app—and if you ever manage courts later, facility booking is already built in.",
+  },
+  {
     question: "Who is FullCourtHQ built for?",
     answer:
-      "Sports facilities, clubs, and training academies, especially organizations that run courts alongside programs, club teams, and events. That overlap is where one connected system replaces the most spreadsheets, calendars, and payment apps.",
+      "Youth sports clubs, travel teams, training academies, and multi-court facilities. Anywhere coaches, rosters, clinics, recurring dues, and family communication live under one roof, FullCourtHQ replaces the patchwork of spreadsheets, payment links, and ad-filled team apps.",
   },
   {
     question: "How is FullCourtHQ priced?",
     answer:
-      "Pricing is based on your operation, not a per-seat count: how many facilities and courts you run, which programs, teams, and billing you bring over, and how much rollout help you want. You’ll get a clear number after the walkthrough.",
+      "Pricing is based on your club’s operation—not surprise per-seat or per-parent fees. We look at the teams, programs, billing, and rollout help you need and give you a clear number right after your walkthrough.",
   },
   {
     question: "Do families see ads?",
     answer:
-      "No. The FullCourtHQ apps don’t display third-party advertising, and FullCourtHQ doesn’t sell personal information or use family activity for targeted advertising.",
-  },
-  {
-    question: "Does FullCourtHQ replace our payment processor?",
-    answer:
-      "FullCourtHQ works with Stripe. It handles the products, plans, checkout, and payment status your staff and families see, while Stripe processes the payments. FullCourtHQ never stores raw card details.",
+      "No. FullCourtHQ apps never display third-party advertising, and we never sell personal information or use family activity for targeted ads.",
   },
   {
     question: "Can it carry our club’s brand?",
     answer:
-      "Yes. Your logo and colors appear across the public pages and the parent and coach experience, and organization-specific domains are supported as part of setup.",
+      "Yes. Your club’s logo and colors appear across registration pages and the parent and coach portals, and organization-specific domains are supported as part of setup.",
   },
   {
-    question: "Is it just court booking?",
+    question: "Does FullCourtHQ replace our payment processor?",
     answer:
-      "No. Booking is one piece. FullCourtHQ also covers programs and training, club teams, billing and memberships, tournaments, messaging, waivers, reporting, and the parent and coach apps.",
+      "FullCourtHQ works directly with Stripe. FullCourtHQ manages your dues plans, checkout, and roster-linked payment status, while Stripe processes card and ACH payments securely.",
   },
   {
     question: "How does getting started work?",
     answer:
-      "We start with a walkthrough of how you run today: your facilities, programs, teams, billing, and roles. From there we scope setup, branding, and a rollout order that makes sense for your season.",
+      "We start with a quick walkthrough tailored to how your club runs today—your teams, dues structure, clinics, and roles. From there we handle setup, branding, and a smooth rollout plan before your next season.",
   },
 ];
 
