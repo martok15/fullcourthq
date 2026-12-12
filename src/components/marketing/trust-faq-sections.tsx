@@ -31,17 +31,17 @@ const faqs = [
   {
     question: "Do we need to own or manage our own courts to use FullCourtHQ?",
     answer:
-      "Not at all. Many clubs using FullCourtHQ rent school gyms, share community centers, or play primarily at weekend tournament venues. You get full team management, recurring Stripe dues, clinic registration, waivers, and the club-branded parent and coach app—and if you ever manage courts later, facility booking is already built in.",
+      "No. You can schedule practices at rented gyms and games at tournament venues. Add court booking if you start managing a facility.",
   },
   {
     question: "Who is FullCourtHQ built for?",
     answer:
-      "Youth sports clubs, travel teams, training academies, and multi-court facilities. Anywhere coaches, rosters, clinics, recurring dues, and family communication live under one roof, FullCourtHQ replaces the patchwork of spreadsheets, payment links, and ad-filled team apps.",
+      "Youth sports clubs, travel teams, training academies and multi-court facilities.",
   },
   {
     question: "How is FullCourtHQ priced?",
     answer:
-      "Pricing is based on your club’s operation—not surprise per-seat or per-parent fees. We look at the teams, programs, billing, and rollout help you need and give you a clear number right after your walkthrough.",
+      "We quote each club based on its teams, programs, billing and setup needs. We’ll explain what’s included and give you a price after the walkthrough.",
   },
   {
     question: "Do families see ads?",
@@ -61,7 +61,7 @@ const faqs = [
   {
     question: "How does getting started work?",
     answer:
-      "We start with a quick walkthrough tailored to how your club runs today—your teams, dues structure, clinics, and roles. From there we handle setup, branding, and a smooth rollout plan before your next season.",
+      "Request a walkthrough and we’ll email you to find a time. We’ll cover your club’s workflows, pricing and a rollout plan for your next season.",
   },
 ];
 

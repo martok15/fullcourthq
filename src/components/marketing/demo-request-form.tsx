@@ -9,13 +9,12 @@ import type { DemoRequest, DemoRequestErrors } from "@/lib/demo-request";
 
 type FormValues = DemoRequest;
 
-// Maps concise pill labels directly to the validated organizationTypes in src/lib/demo-request.ts.
 const orgQuickChoices = [
-  { label: "Club / Teams", value: "Youth sports club" },
-  { label: "Training academy", value: "Training academy" },
-  { label: "Club + Facility", value: "Sports facility with club programs" },
-  { label: "Courts & Facility", value: "Multi-court facility" },
-] as const;
+  { label: "Club / Teams", value: "Youth sports club", topics: ["Club and team operations", "Billing and payments"] },
+  { label: "Training academy", value: "Training academy", topics: ["Programs and registration", "Billing and payments"] },
+  { label: "Club + Facility", value: "Sports facility with club programs", topics: ["Club and team operations", "Facility scheduling"] },
+  { label: "Courts & Facility", value: "Multi-court facility", topics: ["Facility scheduling", "Billing and payments"] },
+] satisfies Array<{ label: string; value: string; topics: (typeof focusOptions)[number][] }>;
 
 const orderedFocusOptions: Array<(typeof focusOptions)[number]> = [
   "Club and team operations",
@@ -30,8 +29,8 @@ const initialValues: FormValues = {
   email: "",
   organization: "",
   role: "",
-  organizationType: "Youth sports club",
-  focus: ["Club and team operations", "Billing and payments"],
+  organizationType: orgQuickChoices[0].value,
+  focus: orgQuickChoices[0].topics,
   message: "",
 };
 
@@ -42,6 +41,7 @@ export function DemoRequestForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const honeypotRef = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const customizedTopics = useRef(false);
 
   useEffect(() => {
     if (state === "sent") successRef.current?.focus();
@@ -52,7 +52,19 @@ export function DemoRequestForm() {
     setErrors((current) => ({ ...current, [field]: "" }));
   }
 
+  function selectOrganization(choice: (typeof orgQuickChoices)[number]) {
+    const suggestTopics = !customizedTopics.current || values.focus.length === 0;
+    if (suggestTopics) customizedTopics.current = false;
+    setValues((current) => ({
+      ...current,
+      organizationType: choice.value,
+      focus: suggestTopics ? choice.topics : current.focus,
+    }));
+    setErrors((current) => ({ ...current, organizationType: "", focus: "" }));
+  }
+
   function toggleFocus(option: string) {
+    customizedTopics.current = true;
     setValues((current) => ({
       ...current,
       focus: current.focus.includes(option)
@@ -70,6 +82,10 @@ export function DemoRequestForm() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setStatus("A few details still need your attention.");
+      const form = event.currentTarget;
+      requestAnimationFrame(() => {
+        form.querySelector<HTMLElement>('[aria-invalid="true"], fieldset[aria-describedby] input')?.focus();
+      });
       return;
     }
 
@@ -151,7 +167,7 @@ export function DemoRequestForm() {
             id="demo-organization"
             name="organization"
             autoComplete="organization"
-            placeholder="Lakeshore Hoops Club"
+            placeholder="Lakeview Hawks"
             value={values.organization}
             onChange={(event) => updateField("organization", event.target.value)}
             aria-invalid={Boolean(errors.organization)}
@@ -174,7 +190,7 @@ export function DemoRequestForm() {
                 type="button"
                 className="demo-pill-btn"
                 aria-pressed={active}
-                onClick={() => updateField("organizationType", choice.value)}
+                onClick={() => selectOrganization(choice)}
               >
                 {choice.label}
               </button>
@@ -231,7 +247,7 @@ export function DemoRequestForm() {
             </>
           ) : (
             <>
-              Book my walkthrough
+              Request a walkthrough
               <ArrowRight aria-hidden="true" size={18} />
             </>
           )}

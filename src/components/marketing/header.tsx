@@ -1,19 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandLockup } from "@/components/marketing/brand-lockup";
 
 const navItems = [
+  { label: "Product", href: "#product-tour" },
   { label: "Billing", href: "#billing" },
   { label: "Teams", href: "#teams" },
   { label: "Families", href: "#families" },
-  { label: "Product", href: "#product-tour" },
   { label: "FAQ", href: "#faq" },
 ];
 
 export function Header() {
+  const homePath = usePathname() === "/" ? "" : "/";
+  const demoHref = `${homePath}#demo`;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -51,17 +54,17 @@ export function Header() {
 
           <nav className="site-header__nav" aria-label="Main navigation">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
+              <a key={item.href} href={homePath + item.href}>
                 {item.label}
-              </Link>
+              </a>
             ))}
           </nav>
 
           <div className="site-header__actions">
-            <Link className="btn btn--gold btn--sm site-header__cta" href="#demo">
-              Book a walkthrough
+            <a className="btn btn--gold btn--sm site-header__cta" href={demoHref}>
+              Request a walkthrough
               <ArrowRight aria-hidden="true" size={15} />
-            </Link>
+            </a>
             <button
               ref={menuButtonRef}
               className="site-header__menu-button"
@@ -79,14 +82,14 @@ export function Header() {
         <div className="site-header__mobile" data-open={open} aria-hidden={!open} inert={open ? undefined : true}>
           <nav id="mobile-navigation" className="site-header__mobile-nav" aria-label="Mobile navigation">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} onClick={closeMenu} tabIndex={open ? 0 : -1}>
+              <a key={item.href} href={homePath + item.href} onClick={closeMenu} tabIndex={open ? 0 : -1}>
                 {item.label}
-              </Link>
+              </a>
             ))}
-            <Link className="btn btn--gold" href="#demo" onClick={closeMenu} tabIndex={open ? 0 : -1}>
-              Book a walkthrough
+            <a className="btn btn--gold" href={demoHref} onClick={closeMenu} tabIndex={open ? 0 : -1}>
+              Request a walkthrough
               <ArrowRight aria-hidden="true" size={16} />
-            </Link>
+            </a>
           </nav>
         </div>
       </div>

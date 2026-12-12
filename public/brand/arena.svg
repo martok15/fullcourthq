@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="tier" x2="0" y2="1">
+      <stop stop-color="#7961bc" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#140d2b" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#d8ccff" stop-opacity=".38"/>
+      <stop offset=".28" stop-color="#af90ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#7c47d3" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#fff" stop-opacity=".98"/>
+      <stop offset=".14" stop-color="#e3d8ff" stop-opacity=".76"/>
+      <stop offset=".45" stop-color="#a488ff" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#8856ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="seats" width="93" height="49" patternUnits="userSpaceOnUse">
+      <path stroke="#a592e3" stroke-width="3" stroke-dasharray="4 4 5 11 2 7 4 16" opacity=".27" d="M0 3H93M0 26H93M0 39H93"/>
+      <path stroke="#b29bea" stroke-width="2" stroke-dasharray="5 26 6 3 4 10" opacity=".42" d="M0 12H93M0 33H93"/>
+      <path stroke="#f9d896" stroke-width="2" stroke-dasharray="2 32 1 54" d="M17 8h76M0 42h93" opacity=".53"/>
+      <circle cx="63" cy="24" r="1.6" fill="#e5e0ff"/>
+    </pattern>
+    <pattern id="led" width="92" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0h90v8H0" fill="#8d53e8"/>
+      <path d="M4 8l5-8m2 8 5-8m2 8 5-8" stroke="#e8ceff" stroke-width="3"/>
+    </pattern>
+    <g id="lamp">
+      <ellipse rx="32" ry="24" fill="url(#bloom)"/>
+      <circle r="4.5" fill="white"/>
+    </g>
+    <g id="row">
+      <use href="#lamp" x="-60"/><use href="#lamp" x="-45"/><use href="#lamp" x="-30"/>
+      <use href="#lamp" x="-15"/><use href="#lamp"/><use href="#lamp" x="15"/>
+      <use href="#lamp" x="30"/><use href="#lamp" x="45"/><use href="#lamp" x="60"/>
+    </g>
+    <g id="bank">
+      <path d="M-59 0H59L390 500H-245Z" fill="url(#beam)"/>
+      <path d="M-60 0H-23L125 500H-96ZM5 0H32L263 500H142Z" fill="url(#beam)" opacity=".58"/>
+      <ellipse rx="284" ry="146" fill="url(#bloom)" opacity=".67"/>
+      <ellipse rx="250" ry="4" fill="url(#bloom)"/>
+      <use href="#row" y="-7"/><use href="#row" y="7"/>
+    </g>
+    <g id="side">
+      <path d="M0 240Q340 389 800 389V600H0Z" fill="url(#tier)"/>
+      <path d="M0 240Q340 389 800 389V600H0Z" fill="url(#seats)"/>
+      <path d="M0 298Q350 428 800 428M0 438Q400 514 800 514" stroke="#0a0618" stroke-width="28"/>
+      <path d="M0 290Q350 420 800 420M0 430Q400 506 800 506" stroke="url(#led)" stroke-width="8"/>
+      <path d="M0 298Q350 428 800 428M0 438Q400 514 800 514" stroke="#c9aeff" stroke-width="1.4"/>
+      <path d="M0 550Q290 578 800 578V600H0Z" fill="#130e29"/>
+      <path d="M0 554Q290 582 800 582" stroke="#ffe09b" stroke-width="3" stroke-dasharray="76 3 5 3 5 3"/>
+      <path d="M0 76Q326 250 800 250M0 98Q365 269 800 269" stroke="#78609d" opacity=".25"/>
+      <use href="#bank" transform="translate(94 137) rotate(-19)"/>
+      <use href="#bank" transform="translate(441 210) rotate(-8) scale(.52)" opacity=".48"/>
+    </g>
+  </defs>
+  <use href="#side"/>
+  <use href="#side" transform="translate(1600) scale(-1 1)"/>
+</svg>

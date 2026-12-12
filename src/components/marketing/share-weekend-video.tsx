@@ -68,9 +68,9 @@ export function ShareWeekendVideo({ className, sizes, priority = false, teaser =
   // play it while it's on screen.
   useEffect(() => {
     if (!teaser || orientation) return;
+    if (!("IntersectionObserver" in window)) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const narrow = window.matchMedia(portraitQuery);
-    if (reduceMotion.matches || narrow.matches || !("IntersectionObserver" in window)) return;
 
     const clip = teaserRef.current;
     const frame = clip?.parentElement;
@@ -78,17 +78,27 @@ export function ShareWeekendVideo({ className, sizes, priority = false, teaser =
 
     // Setting the source here, rather than in markup, keeps phones and reduced-motion viewers from
     // downloading it at all.
-    clip.src = teaserSrc;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) clip.play().catch(() => {});
-        else clip.pause();
-      },
-      { threshold: 0.25 },
-    );
+    let visible = false;
+    const syncPlayback = () => {
+      if (narrow.matches || reduceMotion.matches || !visible) {
+        clip.pause();
+        delete clip.dataset.playing;
+        return;
+      }
+      if (!clip.src) clip.src = teaserSrc;
+      clip.play().catch(() => {});
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.25;
+      syncPlayback();
+    }, { threshold: 0.25 });
     observer.observe(frame);
+    narrow.addEventListener("change", syncPlayback);
+    reduceMotion.addEventListener("change", syncPlayback);
     return () => {
       observer.disconnect();
+      narrow.removeEventListener("change", syncPlayback);
+      reduceMotion.removeEventListener("change", syncPlayback);
       clip.pause();
     };
   }, [teaser, orientation]);

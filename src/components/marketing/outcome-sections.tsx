@@ -1,205 +1,51 @@
-import {
-  BellRing,
-  CalendarCheck2,
-  CreditCard,
-  MessageSquare,
-  Repeat2,
-  ShieldCheck,
-  TableProperties,
-  Users,
-} from "lucide-react";
+"use client";
 
-const billingPoints = [
-  {
-    icon: Repeat2,
-    title: "Recurring dues & plans",
-    body: "Set season schedules once; families see their monthly total clearly.",
-  },
-  {
-    icon: CreditCard,
-    title: "Card & ACH via Stripe",
-    body: "Payments run through Stripe so card details never sit in a spreadsheet.",
-  },
-  {
-    icon: TableProperties,
-    title: "Next to the roster",
-    body: "Directors see who’s paid right alongside teams and registrations.",
-  },
-  {
-    icon: BellRing,
-    title: "Action up top",
-    body: "When a family needs to set up payment, it’s the first card in their app.",
-  },
-];
+import { ArrowRight, CalendarDays, Clock3, Link2, RotateCcw } from "lucide-react";
+import { useState } from "react";
 
-const teamPoints = [
-  {
-    icon: Users,
-    title: "Coach-ready portals",
-    body: "Quick access to rosters, game results, and score entry on game day.",
-  },
-  {
-    icon: CalendarCheck2,
-    title: "Instant RSVPs",
-    body: "Track Yes, Maybe, and Out responses for every practice and tournament.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Ad-free team chat",
-    body: "Keep announcements and unread messages inside your club’s own app.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Signed waivers attached",
-    body: "Collect required waivers during registration with a clean staff record.",
-  },
-];
-
-// Sample rows for the billing preview (not customer data).
-const duesRows = [
-  { household: "Rivera household", plan: "12U Girls · Monthly", amount: "$135", paid: true },
-  { household: "Okafor household", plan: "14U Boys · Monthly", amount: "$150", paid: true },
-  { household: "Chen household", plan: "Skills clinic", amount: "$90", paid: true },
-  { household: "Patel household", plan: "Family membership", amount: "$270", paid: false },
+const views = [
+  { name: "Coach", detail: "Team schedule", icon: Clock3 },
+  { name: "Parent", detail: "Family calendar", icon: CalendarDays },
+  { name: "Grandparent", detail: "Shared weekend link", icon: Link2 },
 ];
 
 export function ClubOutcomesSection() {
+  const [changed, setChanged] = useState(false);
+  const Action = changed ? RotateCcw : ArrowRight;
+
   return (
-    <section className="outcomes" id="billing" aria-labelledby="outcomes-heading">
-      <div className="site-shell">
-        <header className="outcomes__head">
-          <p className="kicker" data-reveal>
-            Built for club operations
+    <section className="game" id="teams" aria-labelledby="game-heading">
+      <div className="site-shell game__grid">
+        <div>
+          <p className="kicker">Teams &amp; coaches</p>
+          <h2 id="game-heading">Tipoff just moved.</h2>
+          <p>
+            Change the game time on the team schedule. Parents see the update in their app, and the link
+            they sent to grandparents stays current.
           </p>
-          <h2 id="outcomes-heading" data-reveal>
-            Less chasing. Cleaner weekends.
-          </h2>
-          <p data-reveal>
-            Give directors real visibility over dues and waivers, and give coaches and parents one calm place for every
-            practice, gym address, and roster update.
-          </p>
-        </header>
-
-        <div className="outcomes__grid">
-          <article className="outcome-card outcome-card--billing" data-reveal>
-            <div className="outcome-card__copy">
-              <p className="kicker">Dues &amp; billing</p>
-              <h3>Stop chasing dues.</h3>
-              <p>
-                Team fees, memberships, and clinic registrations live right beside your rosters. Families pay by saved
-                card or bank account, and staff stop reconciling spreadsheets.
-              </p>
-              <ul className="outcome-card__points">
-                {billingPoints.map((point) => {
-                  const Icon = point.icon;
-                  return (
-                    <li key={point.title}>
-                      <Icon aria-hidden="true" size={17} />
-                      <div>
-                        <strong>{point.title}</strong>
-                        <span>{point.body}</span>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div className="dues-panel" aria-hidden="true">
-              <div className="dues-panel__head">
-                <div>
-                  <p>March season dues</p>
-                  <strong>Lakeshore Hoops</strong>
-                </div>
-                <span className="sample-tag sample-tag--dark">Sample data</span>
-              </div>
-              <div className="dues-panel__bar">
-                <i />
-              </div>
-              <ul>
-                {duesRows.map((row) => (
-                  <li key={row.household}>
-                    <span className="dues-panel__avatar">{row.household[0]}</span>
-                    <div>
-                      <strong>{row.household}</strong>
-                      <small>{row.plan}</small>
-                    </div>
-                    <b>{row.amount}</b>
-                    <span className={`status-badge ${row.paid ? "status-badge--paid" : "status-badge--pending"}`}>
-                      {row.paid ? "Paid" : "Setup needed"}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="dues-panel__foot">
-                <span>Synced with rosters &amp; household billing</span>
-                <span className="dues-panel__stripe">
-                  <CreditCard size={13} />
-                  Stripe Card &amp; ACH
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <article className="outcome-card outcome-card--teams" id="teams" data-reveal>
-            <div className="outcome-card__copy">
-              <p className="kicker">Teams &amp; coaches</p>
-              <h3>Keep coaches and parents in sync.</h3>
-              <p>
-                Practices at rented school gyms and weekend tournaments across town stay crystal clear. Coaches see
-                attendance and enter scores; families sync everything straight to their phone calendar.
-              </p>
-              <ul className="outcome-card__points">
-                {teamPoints.map((point) => {
-                  const Icon = point.icon;
-                  return (
-                    <li key={point.title}>
-                      <Icon aria-hidden="true" size={17} />
-                      <div>
-                        <strong>{point.title}</strong>
-                        <span>{point.body}</span>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div className="sync-panel" aria-hidden="true">
-              <div className="sync-card">
-                <span className="sync-card__tag">Weekend game · RSVP</span>
-                <strong>12U Girls vs. North Stars</strong>
-                <p className="sync-card__meta">
-                  Sat, 9:00 AM – 10:30 AM
-                  <br />
-                  North Fieldhouse · Court 2
-                </p>
-                <div className="sync-rsvps">
-                  <span className="rsvp-yes">11 Yes</span>
-                  <span className="rsvp-maybe">1 Maybe</span>
-                  <span className="rsvp-out">0 Out</span>
-                </div>
-              </div>
-
-              <div className="sync-card">
-                <span className="sync-card__tag">Team chat · Ad-free</span>
-                <ul className="sync-chat">
-                  <li>
-                    <b>
-                      Coach Miller <span>8:12 AM</span>
-                    </b>
-                    <p>Wear purple jerseys for Saturday’s 9:00 AM tip on Court 2. Warmups start at 8:30.</p>
-                  </li>
-                  <li>
-                    <b>
-                      Rivera household <span>8:15 AM</span>
-                    </b>
-                    <p>Got it — shared the weekend link with grandparents too!</p>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </article>
+          <button type="button" className="btn btn--gold" onClick={() => setChanged(!changed)}>
+            {changed ? "Reset example" : "Move tipoff to 10 AM"}
+            <Action aria-hidden="true" size={16} />
+          </button>
+        </div>
+        <div className="game__board" data-reveal>
+          <div className="game__heading">
+            <strong>Lady Hawks 10U vs. Storm</strong>
+            <span className="sample-tag sample-tag--dark">Sample</span>
+          </div>
+          <p>Saturday · North Fieldhouse · Court 2</p>
+          <ol data-updated={changed}>
+            {views.map(({ name, detail, icon: Icon }) => (
+              <li key={name}>
+                <Icon aria-hidden="true" size={20} />
+                <div><strong>{name}</strong><span>{detail}</span></div>
+                <b key={String(changed)}>{changed ? "10:00 AM" : "9:00 AM"}</b>
+              </li>
+            ))}
+          </ol>
+          <span className="sr-only" role="status">
+            {changed ? "All three schedules now show 10 AM." : "All three schedules show 9 AM."}
+          </span>
         </div>
       </div>
     </section>

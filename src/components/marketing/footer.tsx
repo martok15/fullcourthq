@@ -48,9 +48,11 @@ export function Footer() {
             <div key={group.title}>
               <p>{group.title}</p>
               {group.links.map(([label, href]) => (
-                <Link href={href} key={href}>
-                  {label}
-                </Link>
+                href.startsWith("/#") ? (
+                  <a href={href} key={href}>{label}</a>
+                ) : (
+                  <Link href={href} key={href}>{label}</Link>
+                )
               ))}
             </div>
           ))}

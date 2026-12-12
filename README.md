@@ -11,6 +11,12 @@ npm run dev
 
 The app runs at `http://localhost:3000`.
 
+## Demo screenshots
+
+The Lakeview Hawks are a fictional club. The images in `public/product/lakeview/` are browser captures of the app components at RDC revision `3a79f6dc6`, rendered locally with sample data. The coach uses Arena and the parent uses Daylight on game day. Both home screens show the 10U game against Storm at 10 AM on December 5.
+
+For a refresh, use the same game and household across the views. The phone captures are 390 × 844 at 2× resolution, including the bottom navigation. The director view shows the club billing overview at 1280 × 992.
+
 ## Site URL
 
 Canonical URLs, link previews, structured data, the sitemap, and shareable links always use `https://fullcourthq.com`, set in `src/lib/site.ts`. It is not read from the environment, so local and preview builds cannot publish `localhost` or preview URLs.

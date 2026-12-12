@@ -15,7 +15,7 @@ const familyPoints = [
   {
     icon: Link2,
     title: "Share the weekend",
-    body: "Send grandparents one link with every game, court, and gym address. No app or login required.",
+    body: "Choose what to show and turn off a shared link whenever you need to.",
   },
   {
     icon: CalendarDays,
@@ -24,7 +24,7 @@ const familyPoints = [
   },
   {
     icon: House,
-    title: "What needs you, up top",
+    title: "Next steps up front",
     body: "Next game details, team messages, and payment setup sit right on the home screen.",
   },
 ];
@@ -38,11 +38,10 @@ export function FamiliesSection() {
             For families
           </p>
           <h2 id="families-heading" data-reveal>
-            The team app parents actually like.
+            Bring the whole family to game day.
           </h2>
           <p data-reveal>
-            No ads, no clutter, and no third-party upsells. Just the schedule, what needs doing next, and an easy way to
-            bring the whole family to game day.
+            Share every game, court and address with one link. Relatives can open it without an account.
           </p>
         </header>
 
@@ -75,12 +74,12 @@ export function FamiliesSection() {
 
         <div className="families__share" data-reveal>
           <p>
-            <strong>Running a club?</strong> Send your families the Share the weekend page in your next team message.
+            <strong>Help parents get started.</strong> Share this guide in your next team message.
           </p>
           <div className="families__share-actions">
             <CopyLinkButton url={`${siteUrl}/share-the-weekend`} label="Link to the Share the weekend page for families" />
             <Link className="text-link" href="/share-the-weekend">
-              Open the family page <ArrowRight aria-hidden="true" size={16} />
+              Open the family guide <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
         </div>

@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Expand } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
+import { ProductScreenshot, ScreenshotDialog, type ProductScreen } from "@/components/marketing/product-screenshot";
 
 type ProductArea = {
   id: string;
@@ -17,11 +16,7 @@ type ProductArea = {
     href: string;
     label: string;
   };
-  screens: Array<{
-    src: string;
-    alt: string;
-    kind: "desktop" | "mobile";
-  }>;
+  screens: (ProductScreen & { anchor?: string })[];
 };
 
 const productAreas: ProductArea[] = [
@@ -29,23 +24,32 @@ const productAreas: ProductArea[] = [
     id: "club",
     label: "Club & Teams",
     eyebrow: "Club and team operations",
-    title: "Keep coaches, teams, and parents in sync.",
-    description:
-      "Bring practices, weekend tournament schedules, rosters, RSVPs, messages, and score entry into role-aware portals branded for your club.",
+    title: "Know who’s coming on Saturday.",
+    description: "Still waiting on four families? Send a reminder just to them, straight from the coach’s home screen.",
     outcomes: [
-      "Give coaches quick access to rosters, attendance, and score entry",
-      "Collect family availability for every practice and weekend game",
-      "Keep ad-free team communication connected to each household",
+      "Check attendance at practice",
+      "Share court numbers and warmup times",
+      "Enter scores from the sideline",
     ],
     screens: [
       {
-        src: "/product/rdc-coach-results.png",
-        alt: "White-labeled coach portal showing an upcoming game, roster access, score entry, and availability responses",
+        label: "RSVPs",
+        src: "/product/lakeview/coach-rsvps.jpg",
+        alt: "The coach can remind the four families who haven’t responded for Saturday’s game against Storm.",
         kind: "mobile",
       },
       {
-        src: "/product/rdc-parent-messages.png",
-        alt: "White-labeled parent portal showing a team message thread and unread filtering",
+        label: "Check-in",
+        anchor: "tour-check-in",
+        src: "/product/lakeview/coach-check-in.jpg",
+        alt: "The coach checks players in by jersey number. Five of twelve players have arrived for practice.",
+        kind: "mobile",
+      },
+      {
+        label: "Final score",
+        anchor: "tour-score",
+        src: "/product/lakeview/coach-score.jpg",
+        alt: "Lady Hawks beat Storm 42–37. The coach can open the box score or share the result.",
         kind: "mobile",
       },
     ],
@@ -54,18 +58,27 @@ const productAreas: ProductArea[] = [
     id: "billing",
     label: "Billing",
     eyebrow: "Dues and Stripe billing",
-    title: "Make payment status unmistakable.",
+    title: "See who’s paid at a glance.",
     description:
-      "Bring team dues, memberships, clinic fees, and household billing history into one clear Stripe flow for families and club staff.",
+      "Set up recurring dues for the season. Families pay by card or bank account, and staff can check payments right on the roster.",
     outcomes: [
-      "Surface payment setup at the top when a household needs to act",
-      "Show balances and monthly recurring totals in plain language",
-      "Keep dues, rosters, and registrations in the same record",
+      "Prompt families to set up payment",
+      "Show monthly totals and outstanding balances",
+      "Keep a payment history for each household",
     ],
     screens: [
       {
-        src: "/product/rdc-parent-billing.png",
-        alt: "White-labeled parent billing portal showing payment status, recurring total, and household billing summary",
+        label: "Director",
+        src: "/product/lakeview/director-billing.jpg",
+        alt: "The director sees December dues collected, two unpaid balances of $135 and an option to send reminders.",
+        kind: "desktop",
+        height: 992,
+      },
+      {
+        label: "Parent",
+        anchor: "tour-parent-billing",
+        src: "/product/lakeview/parent-billing.jpg",
+        alt: "The Carter family’s two $135 monthly plans are current. The next bank payment is $270 on January 1.",
         kind: "mobile",
       },
     ],
@@ -74,27 +87,30 @@ const productAreas: ProductArea[] = [
     id: "families",
     label: "Families",
     eyebrow: "Family experience",
-    title: "Give every household a calm home base.",
+    title: "One schedule for the whole family.",
     description:
-      "Families see what needs attention, check every kid’s schedule in one feed, sync to their phone calendar, and share the weekend with grandparents.",
+      "Give parents one calendar for every player and a clear next step when a payment or RSVP is due.",
     outcomes: [
-      "Put the next important action and upcoming game right at the top",
-      "Combine multiple players, teams, and clinics into one synced calendar",
-      "Zero third-party ads or pop-ups competing for parents’ attention",
+      "Check the next game from the home screen",
+      "Sync practices and clinics to a phone calendar",
+      "Read team messages without ads",
     ],
     link: {
       href: "#families",
-      label: "See Share the weekend for families",
+      label: "See how families share game day",
     },
     screens: [
       {
-        src: "/product/rdc-parent-dashboard.png",
-        alt: "White-labeled parent portal home showing payment setup and the household's next game",
+        label: "Schedule",
+        src: "/product/lakeview/parent-schedule.jpg",
+        alt: "Ava and Eli’s games in one family schedule, with player filters, calendar sync and a link to share the weekend.",
         kind: "mobile",
       },
       {
-        src: "/product/rdc-parent-calendar.png",
-        alt: "White-labeled family schedule showing team events, training, filters, and calendar sync",
+        label: "RSVP",
+        anchor: "tour-rsvp",
+        src: "/product/lakeview/parent-rsvp.jpg",
+        alt: "A parent can answer whether Ava can make Saturday’s 10 AM game against Storm at North Fieldhouse.",
         kind: "mobile",
       },
     ],
@@ -103,18 +119,19 @@ const productAreas: ProductArea[] = [
     id: "programs",
     label: "Programs",
     eyebrow: "Clinics and training",
-    title: "Make clinic registration effortless.",
+    title: "Open registration in one place.",
     description:
       "Publish tryouts, camps, and skills clinics with eligibility rules, capacity limits, member pricing, and attached waivers.",
     outcomes: [
-      "Show player fit, open spots, and member pricing up front",
-      "Reuse saved household details so parents check out in seconds",
-      "Drop registered sessions straight onto the family’s schedule",
+      "Show who’s eligible and how many spots remain",
+      "Reuse saved household details at checkout",
+      "Add confirmed sessions to the family schedule",
     ],
     screens: [
       {
-        src: "/product/rdc-training-detail.png",
-        alt: "White-labeled mobile training page showing a clinic, player eligibility, session availability, and member pricing",
+        label: "Training for Ava",
+        src: "/product/lakeview/parent-training.jpg",
+        alt: "Ava’s training options include a finishing clinic with three spots left at the $25 member price and an included ball handling session.",
         kind: "mobile",
       },
     ],
@@ -123,52 +140,69 @@ const productAreas: ProductArea[] = [
     id: "facility",
     label: "Facility & Courts",
     eyebrow: "Optional facility operations",
-    title: "Ready when you manage courts too.",
+    title: "Fill open courts between practices.",
     description:
-      "If your club operates its own gym—or grows into one later—FullCourtHQ adds court calendars, online rental checkout, and utilization tracking on the same schedule.",
+      "Manage court rentals alongside team practices and clinics. See which courts are open and let visitors book online.",
     outcomes: [
-      "Publish open court hours with online Stripe rental checkout",
-      "Manage rates, blocked time, and staff schedules from one view",
-      "Track weekly court utilization alongside club practices and clinics",
+      "Accept rental payments through Stripe",
+      "Set rates and block time for teams",
+      "Track weekly court utilization",
     ],
     screens: [
       {
+        label: "Dashboard",
         src: "/product/fullcourthq-admin-dashboard.png",
         alt: "FullCourtHQ admin dashboard showing court status, upcoming bookings, and facility utilization",
         kind: "desktop",
+        height: 720,
       },
       {
+        label: "Court calendar",
+        anchor: "tour-court-calendar",
         src: "/product/fullcourthq-calendar-desktop.png",
         alt: "FullCourtHQ public facility calendar showing courts and open time slots",
         kind: "desktop",
+        height: 720,
       },
     ],
   },
 ];
 
+// Native fragment links keep the tour usable on first load, repeat visits and back/forward.
+function tabId(area: ProductArea) {
+  return area.id === "billing" ? "billing" : `tour-tab-${area.id}`;
+}
+
 export function ProductTour() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [autoAdvance, setAutoAdvance] = useState(true);
-  const [inView, setInView] = useState(false);
-  const [held, setHeld] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const [screenIndex, setScreenIndex] = useState(0);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeArea = productAreas[activeIndex];
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.35 });
-    observer.observe(section);
-    return () => observer.disconnect();
+    function followLink() {
+      const hash = window.location.hash.slice(1);
+      const index = hash === "product-tour" ? 0 : productAreas.findIndex(
+        (area) => tabId(area) === hash || area.screens.some((screen) => screen.anchor === hash),
+      );
+      if (index === -1) return;
+      setActiveIndex(index);
+      const screen = productAreas[index].screens.findIndex((item) => item.anchor === hash);
+      setScreenIndex(Math.max(0, screen));
+    }
+
+    followLink();
+    window.addEventListener("hashchange", followLink);
+    return () => window.removeEventListener("hashchange", followLink);
   }, []);
 
-  function selectTab(index: number, moveFocus = false) {
-    setAutoAdvance(false);
+  function selectTab(index: number, moveFocus = false, screen = 0) {
     setActiveIndex(index);
-    if (moveFocus) {
-      tabRefs.current[index]?.focus();
-    }
+    setScreenIndex(screen);
+    const area = productAreas[index];
+    const anchor = area.screens[screen].anchor ?? tabId(area);
+    window.history.replaceState(window.history.state, "", `#${anchor}`);
+    if (moveFocus) tabRefs.current[index]?.focus();
   }
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
@@ -191,119 +225,102 @@ export function ProductTour() {
   }
 
   return (
-    <section className="tour" id="product-tour" aria-labelledby="tour-heading" ref={sectionRef}>
+    <section className="tour" id="product-tour" aria-labelledby="tour-heading">
       <div className="site-shell">
-        <header className="section-head">
-          <p className="kicker" data-reveal>
-            The product
-          </p>
-          <h2 id="tour-heading" data-reveal>
-            Everything your club runs on, in one place.
-          </h2>
-          <p data-reveal>
-            Teams, dues, clinics, families—and optional court scheduling—all share the same records. Every screen below
-            is the real product, shown with a white-labeled demo club.
-          </p>
+        <header className="tour__head">
+          <h2 id="tour-heading">Explore the product.</h2>
+          <p>Real app screens with sample data</p>
         </header>
-
-        <div
-          className="tour__frame"
-          data-reveal
-          data-autoplay={autoAdvance && inView && !held ? "running" : autoAdvance ? "paused" : "off"}
-          onPointerEnter={() => setHeld(true)}
-          onPointerLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
-          }}
-        >
-          <div className="tour__tabs-wrap">
-            <div className="tour__tabs" role="tablist" aria-label="FullCourtHQ product areas">
-              {productAreas.map((area, index) => {
-                const isActive = index === activeIndex;
-
-                return (
-                  <button
-                    className="tour__tab"
-                    id={`tour-tab-${area.id}`}
-                    key={area.id}
-                    onClick={() => selectTab(index)}
-                    onKeyDown={(event) => handleTabKeyDown(event, index)}
-                    ref={(node) => {
-                      tabRefs.current[index] = node;
-                    }}
-                    role="tab"
-                    type="button"
-                    aria-controls={`tour-panel-${area.id}`}
-                    aria-selected={isActive}
-                    tabIndex={isActive ? 0 : -1}
-                  >
-                    {area.label}
-                    {isActive && autoAdvance ? (
-                      <span
-                        className="tour__progress"
-                        aria-hidden="true"
-                        onAnimationEnd={() => setActiveIndex((index + 1) % productAreas.length)}
-                      />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            className="tour__panel"
-            id={`tour-panel-${activeArea.id}`}
-            key={activeArea.id}
-            role="tabpanel"
-            aria-labelledby={`tour-tab-${activeArea.id}`}
-            tabIndex={0}
-          >
-            <div className="tour__copy">
-              <p className="tour__eyebrow">{activeArea.eyebrow}</p>
-              <h3>{activeArea.title}</h3>
-              <p>{activeArea.description}</p>
-
-              <ul aria-label={`${activeArea.label} capabilities`}>
-                {activeArea.outcomes.map((outcome) => (
-                  <li key={outcome}>{outcome}</li>
-                ))}
-              </ul>
-
-              {activeArea.link ? (
-                <Link className="text-link" href={activeArea.link.href}>
-                  {activeArea.link.label}
-                  <ArrowRight aria-hidden="true" size={16} />
-                </Link>
-              ) : null}
-
-              <p className="tour__caption">Real product capture · shown with a club-branded demo workspace</p>
-            </div>
-
-            <div
-              className={`tour__gallery tour__gallery--${activeArea.screens[0].kind}-${activeArea.screens.length}`}
-              aria-label={`${activeArea.label} product screens`}
+        <div className="tour__tabs" role="tablist" aria-label="FullCourtHQ product areas">
+          {productAreas.map((area, index) => (
+            <button
+              className="tour__tab"
+              id={tabId(area)}
+              key={area.id}
+              ref={(node) => {
+                tabRefs.current[index] = node;
+              }}
+              onClick={() => selectTab(index)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+              type="button"
+              role="tab"
+              aria-controls="tour-panel"
+              aria-selected={index === activeIndex}
+              tabIndex={index === activeIndex ? 0 : -1}
             >
-              {activeArea.screens.map((screen) => (
-                <figure className={`tour__screen tour__screen--${screen.kind}`} key={screen.src}>
-                  <Image
-                    src={screen.src}
-                    alt={screen.alt}
-                    width={screen.kind === "desktop" ? 1280 : 780}
-                    height={screen.kind === "desktop" ? 720 : 1688}
-                    sizes={
-                      screen.kind === "desktop"
-                        ? "(max-width: 720px) 92vw, 620px"
-                        : "(max-width: 720px) 44vw, 260px"
-                    }
-                  />
-                </figure>
+              {area.screens.map(({ anchor }) => anchor && (
+                <span className="tour__anchor" key={anchor} id={anchor} aria-hidden="true" />
               ))}
-            </div>
+              {area.label}
+            </button>
+          ))}
+        </div>
+        <div className="tour__panel" id="tour-panel" role="tabpanel" aria-labelledby={tabId(activeArea)} tabIndex={0}>
+          <div className="tour__copy" key={activeArea.id}>
+            <p className="kicker">{activeArea.eyebrow}</p>
+            <h3>{activeArea.title}</h3>
+            <p>{activeArea.description}</p>
+            <ul>
+              {activeArea.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+            </ul>
+            <a className="text-link" href={activeArea.link?.href ?? "#demo"}>
+              {activeArea.link?.label ?? "Request a walkthrough"} <ArrowRight aria-hidden="true" size={16} />
+            </a>
           </div>
+          <ScreenGallery
+            screens={activeArea.screens}
+            index={screenIndex}
+            onSelect={(index) => selectTab(activeIndex, false, index)}
+          />
         </div>
       </div>
     </section>
+  );
+}
+
+type ScreenGalleryProps = {
+  screens: ProductArea["screens"];
+  index: number;
+  onSelect: (index: number) => void;
+};
+
+function ScreenGallery({ screens, index, onSelect }: ScreenGalleryProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const screen = screens[index];
+
+  return (
+    <div className="tour__gallery">
+      <div className="tour__controls">
+        {screens.length > 1 ? (
+          <div role="group" aria-label="Product screenshots">
+            {screens.map((item, i) => (
+              <button key={item.src} type="button" aria-pressed={index === i} onClick={() => onSelect(i)}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        ) : <span>{screen.label}</span>}
+        <button
+          className="tour__zoom"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={`Enlarge ${screen.label} screenshot`}
+          onClick={() => dialog.current?.showModal()}
+        >
+          <Expand size={17} aria-hidden="true" /> <span>Enlarge</span>
+        </button>
+      </div>
+      <button
+        type="button"
+        className="tour__image"
+        key={screen.src}
+        aria-haspopup="dialog"
+        aria-label={`Open larger image. ${screen.alt}`}
+        onClick={() => dialog.current?.showModal()}
+      >
+        <ProductScreenshot screen={screen} />
+      </button>
+      <ScreenshotDialog ref={dialog} screen={screen} />
+    </div>
   );
 }

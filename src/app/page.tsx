@@ -1,4 +1,4 @@
-import { CapabilityMarquee } from "@/components/marketing/capability-marquee";
+import { ClubPlaybook } from "@/components/marketing/club-playbook";
 import { CTASection } from "@/components/marketing/cta-section";
 import { FamiliesSection } from "@/components/marketing/families-section";
 import { Footer } from "@/components/marketing/footer";
@@ -49,10 +49,10 @@ export default function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <Hero />
-        <CapabilityMarquee />
+        <ProductTour />
+        <ClubPlaybook />
         <ClubOutcomesSection />
         <FamiliesSection />
-        <ProductTour />
         <TrustSection />
         <FAQSection />
         <CTASection />
