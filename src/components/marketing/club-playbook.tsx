@@ -42,11 +42,11 @@ const steps = [
 ];
 
 const last = steps.length - 1;
-const stepDuration = 1500;
-const visibleFraction = 0.45;
+const stepDuration = 8000;
+const visibleFraction = 0.8;
 
 function HalfCourt({ active, playing }: { active: number; playing: boolean }) {
-  // Bring the ball in from the sideline as soon as the court comes into view.
+  // Bring the ball in from the sideline when the walkthrough starts.
   const ballPath = steps[active].pass ?? (playing ? "M12 366 C70 423 182 417 273 351" : null);
   return (
     <svg viewBox="0 0 600 450" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -94,7 +94,7 @@ function HalfCourt({ active, playing }: { active: number; playing: boolean }) {
 
 export function ClubPlaybook() {
   const sectionRef = useRef<HTMLElement>(null);
-  const courtRef = useRef<HTMLDivElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [canAutoplay, setCanAutoplay] = useState(false);
   const [manual, setManual] = useState(false);
@@ -103,15 +103,16 @@ export function ClubPlaybook() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    const court = courtRef.current;
-    if (!section || !court || !("IntersectionObserver" in window)) return;
+    const detail = detailRef.current;
+    if (!section || !detail || !("IntersectionObserver" in window)) return;
 
     const autoplay = window.matchMedia("(min-width: 961px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
     let visible = false;
     const sync = () => setCanAutoplay(visible && !document.hidden && autoplay.matches);
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target === court) {
+        // The court can appear before the step is far enough onscreen to read.
+        if (entry.target === detail) {
           visible = entry.intersectionRatio >= visibleFraction;
         } else if (!entry.isIntersecting && autoplay.matches) {
           // Only restart the automatic tour. Keep a phone visitor's chosen step.
@@ -121,7 +122,7 @@ export function ClubPlaybook() {
       }
       sync();
     }, { threshold: [0, visibleFraction] });
-    observer.observe(court);
+    observer.observe(detail);
     observer.observe(section);
     document.addEventListener("visibilitychange", sync);
     autoplay.addEventListener("change", sync);
@@ -152,7 +153,7 @@ export function ClubPlaybook() {
           <p>See how one signup connects the team roster, monthly dues and the family calendar.</p>
         </div>
         <div className="playbook" data-reveal>
-          <div ref={courtRef} className="playbook__court" role="group" aria-label="Choose a step in Ava’s season">
+          <div className="playbook__court" role="group" aria-label="Choose a step in Ava’s season">
             <HalfCourt active={active} playing={playing} />
             {steps.map(({ name, x, y }, index) => (
               <button
@@ -192,7 +193,7 @@ export function ClubPlaybook() {
             </button>
           </div>
         </div>
-        <div id="playbook-detail" className="system__step" aria-live={manual ? "polite" : "off"} aria-atomic="true">
+        <div ref={detailRef} id="playbook-detail" className="system__step" aria-live={manual ? "polite" : "off"} aria-atomic="true">
           <div key={step.name}>
             <span>0{active + 1} / 0{steps.length} &nbsp; {step.name}</span>
             <h3>{step.title}</h3>
