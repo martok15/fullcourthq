@@ -29,17 +29,16 @@ export default async function ManageNewsletterPage({
         <section className="site-shell newsletter-manage" aria-labelledby="manage-title">
           <p className="kicker">Preferences</p>
           <h1 id="manage-title">Manage FullCourtHQ updates</h1>
-          <p>
-            Choose the topics you want now. Saving “No newsletter updates” opts this email out of both FullCourtHQ
-            parent and coach/staff update topics.
-          </p>
           {token ? (
-            <NewsletterPreferencesForm token={token} />
+            <>
+              <p>Saving replaces your current topics. Choose “No newsletter updates” to unsubscribe from both.</p>
+              <NewsletterPreferencesForm key={token} token={token} />
+            </>
           ) : (
-            <p className="newsletter-status">This preferences link is missing. Request a fresh confirmation email.</p>
+            <p className="newsletter-status">This link is incomplete. Open the full preferences link or contact support.</p>
           )}
-          <Link className="text-link newsletter-manage__back" href="/updates">
-            Request a fresh link
+          <Link className="text-link newsletter-manage__back" href="/support">
+            Get help with preferences
           </Link>
         </section>
       </main>

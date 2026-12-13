@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 
 // Keep in sync with the portrait breakpoint for `.weekend-video` in globals.css.
-const portraitQuery = "(max-width: 640px)";
+const portraitQuery = "(max-width: 640px) and (orientation: portrait)";
 
 // A silent 9-second excerpt that loops behind the play button until someone starts the full video.
 const teaserSrc = "/video/share-the-weekend-teaser.mp4";
@@ -69,8 +69,7 @@ export function ShareWeekendVideo({ className, sizes, priority = false, teaser =
   useEffect(() => {
     if (!teaser || orientation) return;
     if (!("IntersectionObserver" in window)) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const narrow = window.matchMedia(portraitQuery);
+    const autoplay = window.matchMedia("(min-width: 961px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
 
     const clip = teaserRef.current;
     const frame = clip?.parentElement;
@@ -80,7 +79,7 @@ export function ShareWeekendVideo({ className, sizes, priority = false, teaser =
     // downloading it at all.
     let visible = false;
     const syncPlayback = () => {
-      if (narrow.matches || reduceMotion.matches || !visible) {
+      if (!autoplay.matches || !visible) {
         clip.pause();
         delete clip.dataset.playing;
         return;
@@ -93,19 +92,29 @@ export function ShareWeekendVideo({ className, sizes, priority = false, teaser =
       syncPlayback();
     }, { threshold: 0.25 });
     observer.observe(frame);
-    narrow.addEventListener("change", syncPlayback);
-    reduceMotion.addEventListener("change", syncPlayback);
+    autoplay.addEventListener("change", syncPlayback);
     return () => {
       observer.disconnect();
-      narrow.removeEventListener("change", syncPlayback);
-      reduceMotion.removeEventListener("change", syncPlayback);
+      autoplay.removeEventListener("change", syncPlayback);
       clip.pause();
     };
   }, [teaser, orientation]);
 
   // The play link unmounts once playback starts, so hand keyboard focus to the player.
   useEffect(() => {
-    if (orientation) videoRef.current?.focus();
+    const video = videoRef.current;
+    if (!orientation || !video) return;
+    video.focus();
+
+    // The sections above the player change height when the phone turns.
+    const portrait = window.matchMedia("(orientation: portrait)");
+    const keepPlayerVisible = () => {
+      if (!video.paused && document.activeElement === video) {
+        video.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    };
+    portrait.addEventListener("change", keepPlayerVisible);
+    return () => portrait.removeEventListener("change", keepPlayerVisible);
   }, [orientation]);
 
   function handlePlay(event: MouseEvent<HTMLAnchorElement>) {

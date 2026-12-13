@@ -31,12 +31,11 @@ export default async function ConfirmNewsletterPage({
           <ShieldCheck aria-hidden="true" className="newsletter-manage__icon" size={34} />
           <p className="kicker">Confirm email</p>
           <h1 id="confirm-title">Confirm FullCourtHQ updates</h1>
-          <p>
-            Use the button below to finish subscribing this address. This extra step keeps automated link checks from
-            enrolling anyone by merely opening the email link.
-          </p>
           {token ? (
-            <NewsletterConfirmForm token={token} />
+            <>
+              <p>Confirm to start receiving the email updates you selected.</p>
+              <NewsletterConfirmForm token={token} />
+            </>
           ) : (
             <p className="newsletter-status">This confirmation link is missing. Request a fresh confirmation email.</p>
           )}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { InfoPage, type InfoPageSection } from "@/components/marketing/info-page";
+import { supportEmailHref } from "@/lib/contact";
 
 const title = "Support";
 const socialTitle = "Support | FullCourtHQ";
@@ -28,7 +29,7 @@ const sections: readonly InfoPageSection[] = [
     ],
     resources: [
       {
-        href: "mailto:info@fullcourthq.com?subject=FullCourtHQ%20Support",
+        href: supportEmailHref,
         label: "Email info@fullcourthq.com",
         description: "Use email for account, product, privacy, accessibility, or moderation help.",
       },

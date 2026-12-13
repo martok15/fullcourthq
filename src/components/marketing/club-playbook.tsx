@@ -106,15 +106,15 @@ export function ClubPlaybook() {
     const court = courtRef.current;
     if (!section || !court || !("IntersectionObserver" in window)) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const autoplay = window.matchMedia("(min-width: 961px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
     let visible = false;
-    const sync = () => setCanAutoplay(visible && !document.hidden && !reduceMotion.matches);
+    const sync = () => setCanAutoplay(visible && !document.hidden && autoplay.matches);
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === court) {
           visible = entry.intersectionRatio >= visibleFraction;
-        } else if (!entry.isIntersecting) {
-          // Keep the chosen step while someone scrolls down to read it on a phone.
+        } else if (!entry.isIntersecting && autoplay.matches) {
+          // Only restart the automatic tour. Keep a phone visitor's chosen step.
           setActive(0);
           setManual(false);
         }
@@ -124,11 +124,11 @@ export function ClubPlaybook() {
     observer.observe(court);
     observer.observe(section);
     document.addEventListener("visibilitychange", sync);
-    reduceMotion.addEventListener("change", sync);
+    autoplay.addEventListener("change", sync);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
-      reduceMotion.removeEventListener("change", sync);
+      autoplay.removeEventListener("change", sync);
     };
   }, []);
 
@@ -174,9 +174,10 @@ export function ClubPlaybook() {
               <path d="M2 2H34V26L18 38 2 26Z" fill="#352072" stroke="var(--gold)" strokeWidth="2" />
               <path fill="var(--gold)" d="M7 12h7v3h-2v7h3v-3h2v6H7v-3h1v-7H7ZM19 12h4v5h3v-5h4v13h-4v-5h-3v5h-4Z" />
             </svg>
-            <span><strong>Lakeview Hawks</strong> Demo club</span>
+            <span className="playbook__team"><strong>Lakeview Hawks</strong> Demo club</span>
             <button type="button" aria-label="Previous step" disabled={active === 0} onClick={() => selectStep(active - 1)}>
               <ChevronLeft aria-hidden="true" size={20} />
+              <span>Previous</span>
             </button>
             <div className="playbook__progress" aria-hidden="true">
               {steps.map(({ name }, index) => (
@@ -186,6 +187,7 @@ export function ClubPlaybook() {
               ))}
             </div>
             <button type="button" aria-label="Next step" disabled={active === last} onClick={() => selectStep(active + 1)}>
+              <span>Next</span>
               <ChevronRight aria-hidden="true" size={20} />
             </button>
           </div>

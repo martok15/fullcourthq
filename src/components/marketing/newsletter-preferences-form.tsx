@@ -8,15 +8,16 @@ import type { NewsletterPreference } from "@/lib/newsletter-common";
 const options: NewsletterPreference[] = ["parent", "staff", "both", "none"];
 
 export function NewsletterPreferencesForm({ token }: { token: string }) {
-  const [audience, setAudience] = useState<NewsletterPreference>("both");
+  // An old email link can't tell us the subscriber's current preferences.
+  const [audience, setAudience] = useState<NewsletterPreference | null>(null);
   const [status, setStatus] = useState("");
   const [saved, setSaved] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!audience || submitting || saved) return;
     setSubmitting(true);
-    setSaved(false);
     setStatus("");
 
     const response = await fetch("/api/newsletter/preferences", {
@@ -25,13 +26,14 @@ export function NewsletterPreferencesForm({ token }: { token: string }) {
       body: JSON.stringify({ token, audience }),
     }).catch(() => null);
 
-    setSubmitting(false);
     if (!response) {
+      setSubmitting(false);
       setStatus("We could not reach the server. Please try again in a minute.");
       return;
     }
 
     const result = (await response.json().catch(() => ({}))) as { message?: string; error?: string };
+    setSubmitting(false);
     if (!response.ok) {
       setStatus(result.error ?? "We could not update those preferences just now.");
       return;
@@ -43,8 +45,8 @@ export function NewsletterPreferencesForm({ token }: { token: string }) {
 
   return (
     <form className="newsletter-form newsletter-form--compact" onSubmit={onSubmit}>
-      <fieldset className="newsletter-audiences">
-        <legend>Updates I want now</legend>
+      <fieldset className="newsletter-audiences" disabled={submitting}>
+        <legend>Choose your new preference</legend>
         {options.map((option) => (
           <label className="newsletter-choice" data-checked={audience === option} key={option}>
             <input
@@ -52,7 +54,12 @@ export function NewsletterPreferencesForm({ token }: { token: string }) {
               name="audience"
               value={option}
               checked={audience === option}
-              onChange={() => setAudience(option)}
+              required
+              onChange={() => {
+                setAudience(option);
+                setSaved(false);
+                setStatus("");
+              }}
             />
             <span>
               <strong>{newsletterAudienceLabels[option]}</strong>
@@ -61,8 +68,8 @@ export function NewsletterPreferencesForm({ token }: { token: string }) {
         ))}
       </fieldset>
 
-      <button className="btn btn--primary btn--lg newsletter-submit" type="submit" disabled={submitting}>
-        {submitting ? "Saving" : "Save preferences"}
+      <button className="btn btn--primary btn--lg newsletter-submit" type="submit" disabled={!audience || submitting || saved}>
+        {submitting ? "Saving" : saved ? "Preferences saved" : "Save preferences"}
         {saved ? <CheckCircle2 aria-hidden="true" size={18} /> : <Save aria-hidden="true" size={18} />}
       </button>
 

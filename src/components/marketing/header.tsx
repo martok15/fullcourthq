@@ -19,6 +19,7 @@ export function Header() {
   const demoHref = `${homePath}#demo`;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -38,14 +39,28 @@ export function Header() {
       }
     };
 
+    const dismissOutside = (event: Event) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 961px)");
+    const close = () => setOpen(false);
+
+    document.addEventListener("pointerdown", dismissOutside, true);
+    document.addEventListener("focusin", dismissOutside, true);
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside, true);
+      document.removeEventListener("focusin", dismissOutside, true);
+      window.removeEventListener("keydown", handleKeyDown);
+      desktop.removeEventListener("change", close);
+    };
   }, [open]);
 
   const closeMenu = () => setOpen(false);
 
   return (
-    <header className="site-header" data-scrolled={scrolled || open}>
+    <header ref={headerRef} className="site-header" data-scrolled={scrolled || open}>
       <div className="site-header__pill">
         <div className="site-header__bar">
           <Link className="site-header__brand" href="/" aria-label="FullCourtHQ home" onClick={closeMenu}>

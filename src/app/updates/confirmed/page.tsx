@@ -28,12 +28,12 @@ const statusCopy: Record<string, { title: string; copy: string; tone: "success" 
   },
   invalid: {
     title: "That link is no longer valid",
-    copy: "The confirmation or unsubscribe link may have expired or been changed. You can request a fresh link.",
+    copy: "The confirmation link may have expired. Request a fresh link to confirm your email.",
     tone: "warning",
   },
   setup: {
-    title: "Signup needs configuration",
-    copy: "FullCourtHQ update topics are not configured yet. The team can activate this after Resend setup is complete.",
+    title: "Updates are unavailable",
+    copy: "We couldn’t confirm your subscription. Try your email link again later or contact support.",
     tone: "warning",
   },
   error: {
@@ -49,8 +49,8 @@ export default async function NewsletterConfirmedPage({
   searchParams: Promise<{ status?: string; manage?: string }>;
 }) {
   const params = await searchParams;
-  const status = params.status ?? "invalid";
-  const message = statusCopy[status] ?? statusCopy.invalid;
+  const status = params.status && Object.hasOwn(statusCopy, params.status) ? params.status : "invalid";
+  const message = statusCopy[status];
   const manageToken = params.manage;
 
   return (
@@ -66,15 +66,22 @@ export default async function NewsletterConfirmedPage({
           <h1>{message.title}</h1>
           <p>{message.copy}</p>
           <div className="newsletter-result__actions">
-            {manageToken ? (
+            {status === "confirmed" && manageToken ? (
               <Link className="btn btn--primary" href={`/updates/manage?token=${encodeURIComponent(manageToken)}`}>
                 Manage preferences
                 <ArrowRight aria-hidden="true" size={17} />
               </Link>
             ) : null}
-            <Link className="btn btn--ghost" href="/updates">
-              Back to updates
-            </Link>
+            {message.tone === "warning" && (
+              <Link className="btn btn--primary" href={status === "invalid" ? "/updates" : "/support"}>
+                {status === "invalid" ? "Request a fresh link" : "Contact support"}
+              </Link>
+            )}
+            {status !== "invalid" && (
+              <Link className="btn btn--ghost" href="/updates">
+                Back to updates
+              </Link>
+            )}
           </div>
         </section>
       </main>

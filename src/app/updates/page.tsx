@@ -28,13 +28,10 @@ export default function UpdatesPage() {
             <div className="newsletter-hero__copy">
               <p className="kicker">Email updates</p>
               <h1 id="newsletter-title">Choose FullCourtHQ updates</h1>
-              <p>
-                Get the product notes that match your role. We will send a confirmation email first, then add your
-                address only after you confirm.
-              </p>
+              <p>Get product news for your family, your organization, or both.</p>
               <div className="newsletter-proof">
                 <ShieldCheck aria-hidden="true" size={18} />
-                <span>No newsletter enrollment until confirmed. Unsubscribe or change topics later.</span>
+                <span>Confirm by email to subscribe. You can change topics or unsubscribe anytime.</span>
               </div>
             </div>
 

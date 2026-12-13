@@ -23,12 +23,15 @@ export function ClubOutcomesSection() {
             Change the game time on the team schedule. Parents see the update in their app, and the link
             they sent to grandparents stays current.
           </p>
-          <button type="button" className="btn btn--gold" onClick={() => setChanged(!changed)}>
+          <button type="button" className="btn btn--gold" onClick={() => setChanged(!changed)} aria-controls="team-schedules">
             {changed ? "Reset example" : "Move tipoff to 10 AM"}
             <Action aria-hidden="true" size={16} />
           </button>
+          <span className="game__status" role="status">
+            {changed ? "All three schedules now show 10 AM." : "All three schedules show 9 AM."}
+          </span>
         </div>
-        <div className="game__board" data-reveal>
+        <div className="game__board" id="team-schedules" data-reveal>
           <div className="game__heading">
             <strong>Lady Hawks 10U vs. Storm</strong>
             <span className="sample-tag sample-tag--dark">Sample</span>
@@ -43,9 +46,6 @@ export function ClubOutcomesSection() {
               </li>
             ))}
           </ol>
-          <span className="sr-only" role="status">
-            {changed ? "All three schedules now show 10 AM." : "All three schedules show 9 AM."}
-          </span>
         </div>
       </div>
     </section>

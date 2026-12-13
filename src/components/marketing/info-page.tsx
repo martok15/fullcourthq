@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Fragment } from "react";
 
-import { contactEmail } from "@/lib/contact";
+import { contactEmail, supportEmailHref } from "@/lib/contact";
 
 export type InfoPageSection = {
   title: string;
@@ -39,6 +40,10 @@ const informationLinks = [
   { href: "/terms", label: "Terms" },
 ] as const;
 
+function sectionId(title: string) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
 export function InfoPage({
   currentPath,
   eyebrow,
@@ -61,9 +66,11 @@ export function InfoPage({
             FullCourtHQ
           </Link>
 
-          <Link className="info-header-cta" href="/#demo">
-            Request a demo
-          </Link>
+          {currentPath === "/support" ? (
+            <a className="info-header-cta" href={supportEmailHref}>Email support</a>
+          ) : (
+            <Link className="info-header-cta" href="/#demo">Request a demo</Link>
+          )}
         </div>
       </header>
 
@@ -76,16 +83,29 @@ export function InfoPage({
             <p className="info-updated">
               Last updated <time dateTime={updatedDate}>{updatedLabel}</time>
             </p>
+            <details className="info-contents">
+              <summary>On this page</summary>
+              <nav aria-label="On this page">
+                {sections.map(({ title }) => (
+                  <a key={title} href={`#${sectionId(title)}`}>{title}</a>
+                ))}
+              </nav>
+            </details>
           </header>
 
           <div className="info-content">
             {sections.map((section) => (
-              <section className="info-section" key={section.title}>
+              <section className="info-section" key={section.title} id={sectionId(section.title)}>
                 <h2 className="info-section-title">{section.title}</h2>
 
                 {section.paragraphs?.map((paragraph) => (
                   <p className="info-section-copy" key={paragraph}>
-                    {paragraph}
+                    {paragraph.split(contactEmail).map((text, index) => (
+                      <Fragment key={index}>
+                        {index > 0 && <a className="info-resource-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>}
+                        {text}
+                      </Fragment>
+                    ))}
                   </p>
                 ))}
 

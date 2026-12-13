@@ -1,14 +1,53 @@
 .newsletter-page {
+  color-scheme: light;
   background: linear-gradient(180deg, rgba(247, 248, 251, 0.92), rgba(255, 255, 255, 0.98) 42%), var(--white);
 }
 
+.newsletter-page .kicker {
+  color: var(--brand);
+  margin-bottom: 12px;
+}
+
+.newsletter-page .text-link {
+  min-height: 44px;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.newsletter-page .btn {
+  min-width: 0;
+  padding: 12px 18px;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+}
+
+.newsletter-page .btn--primary {
+  background: var(--brand);
+  color: var(--white);
+}
+
+.newsletter-page .btn--primary:not(:disabled):hover {
+  background: var(--brand-bright);
+}
+
+.newsletter-page .btn--ghost {
+  border-color: #cfd3df;
+  color: var(--brand);
+}
+
+.newsletter-page :focus-visible {
+  outline-color: var(--brand-bright);
+}
+
 .newsletter-hero {
-  padding: clamp(64px, 10vw, 120px) 0 clamp(48px, 7vw, 84px);
+  padding: clamp(104px, 10vw, 120px) 0 clamp(48px, 7vw, 84px);
 }
 
 .newsletter-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 500px);
+  grid-template-columns: minmax(0, 1fr) min(50vw, 500px);
   gap: clamp(32px, 6vw, 82px);
   align-items: center;
 }
@@ -23,11 +62,12 @@
   letter-spacing: -0.04em;
   line-height: 1.02;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
-.newsletter-hero__copy p,
+.newsletter-hero__copy > p:where(:not(.kicker)),
 .newsletter-result p,
-.newsletter-manage p {
+.newsletter-manage > p:where(:not(.kicker, .newsletter-status)) {
   max-width: 660px;
   margin: 0;
   color: var(--ink-2);
@@ -59,9 +99,9 @@
 .newsletter-manage,
 .newsletter-result {
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--card-shadow);
+  box-shadow: 0 12px 36px #11152a0d;
 }
 
 .newsletter-panel {
@@ -70,6 +110,7 @@
 
 .newsletter-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 
@@ -99,6 +140,7 @@
 
 .newsletter-field input {
   width: 100%;
+  min-width: 0;
   min-height: 48px;
   border: 1px solid #cfd3df;
   border-radius: 8px;
@@ -111,6 +153,10 @@
 .newsletter-field input:focus {
   border-color: var(--brand-bright);
   outline: 3px solid rgba(106, 44, 193, 0.16);
+}
+
+.newsletter-field input[aria-invalid="true"] {
+  border-color: #9b271f;
 }
 
 .newsletter-audiences {
@@ -132,6 +178,7 @@
   grid-template-columns: 20px 1fr;
   gap: 12px;
   align-items: start;
+  cursor: pointer;
   min-height: 64px;
   border: 1px solid var(--hairline);
   border-radius: 8px;
@@ -141,6 +188,11 @@
     border-color 180ms ease,
     box-shadow 180ms ease,
     background-color 180ms ease;
+}
+
+.newsletter-form--compact .newsletter-choice {
+  min-height: 52px;
+  align-items: center;
 }
 
 .newsletter-choice[data-checked="true"] {
@@ -263,7 +315,7 @@
 
 .newsletter-status-page {
   min-height: 62vh;
-  padding: clamp(56px, 9vw, 110px) 0;
+  padding: clamp(100px, 9vw, 110px) 0 56px;
 }
 
 .newsletter-result,
@@ -274,7 +326,12 @@
 
 .newsletter-result {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
+}
+
+.newsletter-result h1 {
+  margin-bottom: 0;
 }
 
 .newsletter-result[data-tone="success"] > svg {
@@ -306,7 +363,13 @@
   color: var(--green);
 }
 
-@media (max-width: 860px) {
+@media (max-height: 540px) {
+  .newsletter-hero__grid {
+    align-items: start;
+  }
+}
+
+@media (max-width: 720px) {
   .newsletter-hero__grid {
     grid-template-columns: 1fr;
   }
@@ -317,8 +380,16 @@
 }
 
 @media (max-width: 520px) {
-  .newsletter-hero {
-    padding-top: 42px;
+  .newsletter-hero__grid {
+    gap: 22px;
+  }
+
+  .newsletter-proof {
+    margin-top: 16px;
+  }
+
+  .newsletter-result__actions {
+    flex-direction: column;
   }
 
   .newsletter-panel,
@@ -327,9 +398,21 @@
     padding: 20px;
   }
 
-  .newsletter-hero__copy h1,
-  .newsletter-result h1,
+  .newsletter-hero__copy h1 {
+    font-size: clamp(2rem, 10vw, 2.6rem);
+    margin-bottom: 12px;
+  }
+
+  .newsletter-manage h1,
+  .newsletter-result h1 {
+    font-size: clamp(1.8rem, 8vw, 2.25rem);
+  }
+
   .newsletter-manage h1 {
-    font-size: clamp(2.05rem, 12vw, 3.1rem);
+    margin-bottom: 10px;
+  }
+
+  .newsletter-form--compact {
+    margin-top: 18px;
   }
 }

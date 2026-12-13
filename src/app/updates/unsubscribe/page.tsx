@@ -27,17 +27,16 @@ export default async function NewsletterUnsubscribePage({ searchParams }: { sear
           <MailMinus className="newsletter-manage__icon" aria-hidden="true" size={34} />
           <p className="kicker">Email preferences</p>
           <h1 id="unsubscribe-title">Unsubscribe from updates</h1>
-          <p>
-            Confirm that this address should stop receiving FullCourtHQ parent and coach/staff update topics. Opening
-            this link alone will not change your preferences.
-          </p>
           {token ? (
-            <NewsletterUnsubscribeForm token={token} />
+            <>
+              <p>Unsubscribe to stop both parent and coach/staff emails. Opening this link alone changes nothing.</p>
+              <NewsletterUnsubscribeForm token={token} />
+            </>
           ) : (
-            <p className="newsletter-status">This unsubscribe link is missing. Request a fresh confirmation email.</p>
+            <p className="newsletter-status">This link is incomplete. Use the unsubscribe link in your latest email or contact support.</p>
           )}
-          <Link className="text-link newsletter-manage__back" href="/updates">
-            Back to updates
+          <Link className="text-link newsletter-manage__back" href="/support">
+            Get help unsubscribing
           </Link>
         </section>
       </main>

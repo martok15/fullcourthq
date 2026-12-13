@@ -262,8 +262,8 @@
 
 .site-header__menu-button {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
@@ -303,6 +303,32 @@
 
 .site-header__mobile-nav .btn {
   margin: 12px 0 18px;
+}
+
+@media (max-width: 960px) and (max-height: 480px) {
+  .site-header__mobile-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0 10px;
+    text-align: center;
+    overscroll-behavior: contain;
+  }
+
+  .site-header__mobile-nav a:not(.btn) {
+    min-height: 44px;
+    padding-block: 10px;
+    font-size: 0.93rem;
+  }
+
+  .site-header__mobile-nav .btn {
+    grid-column: 1 / -1;
+    margin: 6px 0 12px;
+  }
+}
+
+@media (min-width: 520px) and (max-width: 960px) and (max-height: 480px) {
+  .site-header__mobile-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 /* Demo team and court */
@@ -1116,6 +1142,10 @@ body:has(.screen-dialog[open]) {
   cursor: default;
 }
 
+.playbook__controls button span {
+  display: none;
+}
+
 .playbook__controls button:enabled:hover {
   background: #ffffff14;
 }
@@ -1212,6 +1242,18 @@ body:has(.screen-dialog[open]) {
 .game {
   border-top: 1px solid var(--night-border);
   background: var(--night-soft);
+}
+
+.game__status {
+  display: block;
+  margin-top: 12px;
+  color: var(--silver);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.game__grid:has([data-updated="true"]) .game__status {
+  color: var(--green-bright);
 }
 
 .game__board {
@@ -2043,6 +2085,29 @@ body:has(.screen-dialog[open]) {
     display: grid;
   }
 
+  .playbook__controls {
+    justify-content: space-between;
+    padding-inline: 0;
+  }
+
+  .playbook__crest,
+  .playbook__team {
+    display: none;
+  }
+
+  .playbook__controls button {
+    width: auto;
+    padding-inline: 4px;
+    border-radius: 10px;
+    background: #ffffff0d;
+  }
+
+  .playbook__controls button span {
+    display: inline;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
   .trust__grid,
   .families__points {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2072,6 +2137,25 @@ body:has(.screen-dialog[open]) {
   .footer-main {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .footer-brand > p {
+    margin: 8px 0;
+  }
+
+  .footer-nav a,
+  .trust__links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer-email,
+  .text-link,
+  .demo-form-fallback,
+  .demo-pill-btn,
+  .demo-form-checks label {
+    min-height: 44px;
   }
 }
 
@@ -2256,6 +2340,20 @@ body:has(.screen-dialog[open]) {
 
   .game__board li {
     gap: 10px;
+    padding-top: 12px;
+  }
+
+  .game {
+    padding-top: 32px;
+  }
+
+  .game h2 + p {
+    margin: 12px 0 18px;
+    font-size: 1rem;
+  }
+
+  .game__grid {
+    gap: 18px;
   }
 
   .game__board b,
@@ -2269,13 +2367,16 @@ body:has(.screen-dialog[open]) {
 
   .trust__grid,
   .families__points,
-  .demo-form-grid,
-  .footer-nav {
+  .demo-form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .families__header {
-    margin-bottom: 28px;
+    margin-bottom: 20px;
+  }
+
+  .families {
+    padding-top: 32px;
   }
 
   .families__share {
@@ -2295,6 +2396,15 @@ body:has(.screen-dialog[open]) {
 
   .cta__card {
     padding: 20px 16px;
+  }
+
+  .footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .footer-nav > div:last-child {
+    grid-column: 1 / -1;
   }
 }
 

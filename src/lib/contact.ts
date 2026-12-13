@@ -1,4 +1,5 @@
 export const contactEmail = "info@fullcourthq.com";
+export const supportEmailHref = `mailto:${contactEmail}?subject=FullCourtHQ%20Support`;
 
 export const demoEmailHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
   "FullCourtHQ Demo Request",
